@@ -1,0 +1,11 @@
+# Isi cache API (kecuali .gitkeep)
+storage/cache/*
+!storage/cache/.gitkeep
+
+# Editor & sistem
+.vscode/
+.idea/
+.env
+*.log
+.DS_Store
+Thumbs.db
