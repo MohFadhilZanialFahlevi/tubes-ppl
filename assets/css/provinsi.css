@@ -1,1 +1,110 @@
-/* provinsi.css: gaya khusus halaman provinsi. */
+/* provinsi.css: gaya halaman Provinsi (Tahap 3). Memakai variabel dan komponen dari base.css. */
+
+[hidden] { display: none !important; }
+.prov { padding-top: 32px; }
+
+/* ---- Breadcrumb ---- */
+.prov__crumb { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--hijau); white-space: nowrap; }
+
+/* ---- Hero ---- */
+.prov__hero { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; margin-bottom: 32px; }
+.prov__lead { max-width: 620px; color: var(--teks-redup); font-size: 1.05rem; margin-bottom: 0; }
+.eyebrow--titik { display: inline-flex; align-items: center; gap: 8px; }
+.eyebrow--titik::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--karat); }
+
+.ringkas { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--bayangan); }
+.ringkas__sel { display: flex; flex-direction: column; padding: 18px 24px; min-width: 190px; }
+.ringkas__sel + .ringkas__sel { border-left: 1px solid var(--border); }
+.ringkas__label { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--teks-redup); white-space: nowrap; }
+.ringkas__nilai { font: 700 2rem/1.2 'Newsreader', Georgia, serif; color: var(--hijau-tua); }
+.ringkas__ket { font-size: .85rem; color: var(--teks-redup); white-space: nowrap; }
+
+/* ---- Pencarian ---- */
+.cari { position: relative; margin-bottom: 16px; }
+.cari__ikon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--teks-redup); display: flex; }
+.cari__input {
+  width: 100%; padding: 16px 110px 16px 52px; font: 500 1rem 'Manrope', sans-serif; color: var(--teks);
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--bayangan);
+}
+.cari__input:focus { outline: 2px solid var(--hijau); outline-offset: 1px; }
+.cari__kbd {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  padding: 3px 10px; font: 500 .75rem 'JetBrains Mono', monospace; white-space: nowrap;
+  color: var(--teks-redup); background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+}
+
+/* ---- Chip filter ---- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.chip {
+  padding: 9px 18px; font: 700 .88rem 'Manrope', sans-serif; white-space: nowrap; cursor: pointer;
+  color: var(--teks); background: #fff; border: 1px solid var(--border); border-radius: 999px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chip:hover { border-color: var(--hijau); }
+.chip.is-aktif { background: var(--hijau-tua); border-color: var(--hijau-tua); color: #fff; }
+.chip:focus-visible, .btn:focus-visible { outline: 2px solid var(--karat); outline-offset: 2px; }
+
+/* ---- Baris info ---- */
+.info { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.info__jumlah { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--teks-redup); }
+.info__jumlah strong { color: var(--hijau-tua); }
+.info__urut { display: inline-flex; align-items: center; gap: 10px; font-size: .85rem; font-weight: 700; color: var(--teks-redup); }
+.info__select { padding: 8px 12px; font: 600 .85rem 'Manrope', sans-serif; color: var(--teks); background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+
+/* ---- Grid & kartu provinsi ---- */
+.prov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.prov-card { position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.prov-card:hover { border-color: var(--hijau); box-shadow: 0 10px 26px rgba(15, 74, 43, .14); }
+.prov-card__badan { flex: 1; padding: 22px 22px 18px; }
+.prov-card__atas { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+.prov-card__kode { display: inline-flex; align-items: center; gap: 6px; }
+.prov-card__gugus { font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--teks-redup); text-align: right; }
+.prov-card__nama { margin-bottom: 8px; }
+.prov-card__desk { margin: 0; font-size: .9rem; color: var(--teks-redup); }
+.prov-card__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 22px; background: var(--surface); border-top: 1px solid var(--border); }
+.prov-card__jumlah { font-size: .82rem; font-weight: 700; color: var(--teks-redup); }
+.prov-card__jelajah { font-size: .88rem; font-weight: 800; color: var(--karat); white-space: nowrap; }
+/* Seluruh kartu bisa diklik lewat tautan "Jelajah". */
+.prov-card__jelajah::after { content: ""; position: absolute; inset: 0; }
+.prov-card__jelajah:hover { text-decoration: none; }
+.badge--ikn { background: var(--karat); color: #fff; padding: 2px 8px; font-size: .62rem; letter-spacing: .06em; }
+
+/* ---- Panel standardisasi ---- */
+.panel { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; margin-top: 64px; padding: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+.panel__teks p:last-child { margin-bottom: 0; color: var(--teks-redup); }
+.panel__kode { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
+.kode-chip { padding: 6px 12px; font: 500 .82rem 'JetBrains Mono', monospace; white-space: nowrap; color: var(--hijau-tua); background: var(--surface); border-radius: 8px; }
+.kode-chip--hijau { background: var(--hijau-tua); color: #fff; }
+.kode-titik { color: var(--karat); font-weight: 700; }
+
+/* ---- Showcase state ---- */
+.prov__garis { margin: 56px 0 40px; border: 0; border-top: 1px solid var(--border); }
+.showcase__judul { margin: 14px 0 8px; font-size: 1.8rem; }
+.showcase__desk { max-width: 720px; color: var(--teks-redup); }
+.showcase__blok { margin-top: 32px; }
+.showcase__kepala { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.showcase__kepala h4 { margin: 0; font: 800 .8rem 'Manrope', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--hijau-tua); }
+.showcase__ket { font-size: .78rem; font-weight: 600; color: var(--teks-redup); }
+.state--lebar { max-width: none; margin: 0; }
+.state--lebar-wrap .state { max-width: none; margin: 0; }
+.skel-kartu { display: flex; flex-direction: column; gap: 12px; }
+.skel--chip { width: 40%; height: 22px; }
+.skel--judul { width: 70%; height: 28px; }
+.skel--baris { width: 100%; height: 14px; }
+.skel--pendek { width: 60%; }
+
+/* ---- Responsif ---- */
+@media (max-width: 1000px) {
+  .prov-grid { grid-template-columns: repeat(2, 1fr); }
+  .prov__hero, .panel { grid-template-columns: 1fr; }
+  .ringkas { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .prov-grid { grid-template-columns: 1fr; }
+  .cari__kbd { display: none; }
+  .cari__input { padding-right: 16px; }
+  .ringkas { width: 100%; }
+  .ringkas__sel { min-width: 0; padding: 14px 16px; }
+  .panel { padding: 24px; }
+  .info { flex-direction: column; align-items: flex-start; }
+}
