@@ -1,1 +1,198 @@
 /* kabupaten.css: gaya khusus halaman kabupaten. */
+/* Styling Halaman Kabupaten & Kota */
+.header-section {
+    padding-top: 1rem;
+}
+
+.badge-primary-dark {
+    background-color: #1b4332;
+    color: #ffffff;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.display-title {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.total-wilayah-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+}
+
+.display-number {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1b4332;
+    line-height: 1;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.green {
+    background-color: #2d6a4f;
+}
+
+.dot.rust {
+    background-color: #c84b31;
+}
+
+.dot-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #495057;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Cincin Donut Persentase (conic-gradient CSS) */
+.donut-chart-container {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(#2d6a4f var(--percentage, 0%), #e9ecef var(--percentage, 0%));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-inner {
+    width: 62px;
+    height: 62px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-percentage {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.control-bar {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+}
+
+.search-wrapper .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+.btn-segment {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-segment.active {
+    background-color: #1b4332;
+    border-color: #1b4332;
+    color: #ffffff;
+}
+
+.card-wilayah {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-wilayah:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+.badge-mint {
+    background-color: #d8f3dc;
+    color: #1b4332;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.badge-peach {
+    background-color: #ffe5d9;
+    color: #9c27b0; /* atau warna senada */
+    font-size: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.code-mono {
+    font-family: monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.card-title-serif {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.info-grid-box {
+    background-color: #f8f9fa;
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+.info-cell .info-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.info-cell .info-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.card-link-action a {
+    color: #2d6a4f;
+    font-size: 0.9rem;
+}
+
+.card-link-action a:hover {
+    text-decoration: underline !important;
+}
+
+.panel-hukum {
+    background: #fdfdfd;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+}
